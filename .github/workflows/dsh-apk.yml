@@ -1,0 +1,47 @@
+name: DSH APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "17"
+          cache: gradle
+
+      - name: Flutter 3.47.9
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+
+      - name: Patch flutter / pub deps
+        shell: pwsh
+        run: lib/scripts/patch.ps1 android
+
+      - name: Set version and build info
+        shell: pwsh
+        run: lib/scripts/build.ps1 android
+
+      - name: Build APK (release, arm64)
+        run: flutter build apk --release --split-per-abi --target-platform android-arm64 --dart-define-from-file=pili_release.json --no-pub
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PiliPlus-dsh-arm64
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
