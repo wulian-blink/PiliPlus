@@ -503,8 +503,8 @@ class LoginPageController extends GetxController
               ),
               TextButton(
                 onPressed: () async {
-                  final String? code = textFieldController.text;
-                  if (code == null || code.isEmpty) {
+                  final String code = textFieldController.text;
+                  if (code.isEmpty) {
                     SmartDialog.showToast("请输入短信验证码");
                     return;
                   }
