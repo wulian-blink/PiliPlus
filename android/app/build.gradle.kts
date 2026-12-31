@@ -28,7 +28,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.piliplus"
+        // 自用分支：与官方包名隔离，可与官方版本并存，互不影响升级/签名
+        applicationId = "com.example.piliplus.dsh"
         minSdk = flutter.minSdkVersion
         targetSdk = 37
         versionCode = flutter.versionCode
