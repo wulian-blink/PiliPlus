@@ -30,6 +30,7 @@ abstract final class SettingBoxKey {
       pgcSkipType = 'pgcSkipType',
       audioPlayMode = 'audioPlayMode',
       showBatteryLevel = 'showBatteryLevel',
+      showVideoBitrate = 'showVideoBitrate',
       playerVolume = 'playerVolume',
       maxVolume = 'maxVolume',
       showImageViewProgress = 'showImageViewProgress';

@@ -20,6 +20,7 @@ import 'dart:async' show Timer, StreamSubscription;
 import 'package:PiliPlus/common/widgets/marquee.dart' show ContextSingleTicker;
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/services/logger.dart';
+import 'package:PiliPlus/utils/bitrate_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:easy_debounce/easy_throttle.dart';
@@ -169,6 +170,23 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
 
   Iterable<Widget> get timeBatteryWidgets sync* {
     if (_showCurrTime) {
+      if (Pref.showVideoBitrate) {
+        yield Tooltip(
+          message: '视频/音频实时码率',
+          child: Obx(() {
+            return Text(
+              '${formatBitrateCompact(plPlayerController.videoBitrate.value)}'
+              '/${formatBitrateCompact(plPlayerController.audioBitrate.value)}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            );
+          }),
+        );
+        yield const SizedBox(width: 10);
+      }
       if (_showBatteryLevel) {
         yield Obx(_batteryBuilder);
         yield const SizedBox(width: 10);

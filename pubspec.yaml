@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 # update when release
 # 自用 fork 版本：官方 base + -dsh.N（N 从 1 开始）；CI 由 lib/scripts/build.ps1 重写为 +<提交数>
-version: 2.2.2-dsh.1+1
+version: 2.2.2-dsh.2+1
 
 environment:
   sdk: ">=3.14.0"

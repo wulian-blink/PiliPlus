@@ -12,5 +12,6 @@ enum BottomControlType {
   superResolution,
   dmChart,
   qa,
+  playerInfo,
   aiTranslate,
 }

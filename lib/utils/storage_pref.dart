@@ -1045,6 +1045,11 @@ abstract final class Pref {
     defaultValue: PlatformUtils.isMobile,
   );
 
+  static bool get showVideoBitrate => _setting.get(
+    SettingBoxKey.showVideoBitrate,
+    defaultValue: true,
+  );
+
   static FollowOrderType get followOrderType =>
       FollowOrderType.values[_setting.get(
         SettingBoxKey.followOrderType,

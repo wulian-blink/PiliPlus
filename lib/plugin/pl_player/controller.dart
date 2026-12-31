@@ -102,6 +102,14 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   final RxInt duration = RxInt(0);
 
+  /// 实时视频码率（bps），来自 mpv 的 video-bitrate 属性
+  final RxInt videoBitrate = RxInt(0);
+
+  /// 实时音频码率（bps），来自 mpv 的 audio-bitrate 属性
+  final RxInt audioBitrate = RxInt(0);
+
+  Timer? _bitrateTimer;
+
   int durationInMilliseconds = 0;
 
   void updateDuration(Duration value) {
@@ -736,6 +744,8 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     try {
       _processing = true;
       this.isLive = isLive;
+      videoBitrate.value = 0;
+      audioBitrate.value = 0;
       _videoType = videoType ?? VideoType.ugc;
       this.width = width;
       this.height = height;
@@ -1045,6 +1055,9 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   /// 播放事件监听
   void _startListeners(NativePlayer player) {
     assert(_subscriptions == null);
+    videoBitrate.value = 0;
+    audioBitrate.value = 0;
+    _startBitrateTimer();
     final stream = player.stream;
     _subscriptions = [
       /// playing
@@ -1193,9 +1206,24 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   /// 移除事件监听
   void _removeListeners() {
+    _bitrateTimer?.cancel();
+    _bitrateTimer = null;
     _subscriptions?.forEach((e) => e.cancel());
     _subscriptions?.clear();
     _subscriptions = null;
+  }
+
+  /// 轮询 mpv 的实时码率属性（media_kit 未监听这两个属性）
+  void _startBitrateTimer() {
+    _bitrateTimer?.cancel();
+    _bitrateTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      final player = _videoPlayerController;
+      if (player == null || player.disposed) return;
+      videoBitrate.value =
+          num.tryParse(player.getProperty('video-bitrate'))?.toInt() ?? 0;
+      audioBitrate.value =
+          num.tryParse(player.getProperty('audio-bitrate'))?.toInt() ?? 0;
+    });
   }
 
   /// 跳转至指定位置

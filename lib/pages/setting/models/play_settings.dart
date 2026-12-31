@@ -95,6 +95,13 @@ List<SettingsModel> get playSettings => [
     defaultVal: PlatformUtils.isMobile,
   ),
   const SwitchModel(
+    title: '全屏显示实时码率',
+    subtitle: '在顶部电量左侧显示视频/音频实时码率',
+    leading: Icon(Icons.speed),
+    setKey: SettingBoxKey.showVideoBitrate,
+    defaultVal: true,
+  ),
+  const SwitchModel(
     title: '双击快退/快进',
     subtitle: '左侧双击快退/右侧双击快进，关闭则双击均为暂停/播放',
     leading: Icon(Icons.touch_app_outlined),

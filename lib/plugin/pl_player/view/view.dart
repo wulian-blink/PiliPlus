@@ -36,6 +36,7 @@ import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/pages/video/post_panel/popup_menu_text.dart';
 import 'package:PiliPlus/pages/video/post_panel/view.dart';
 import 'package:PiliPlus/pages/video/widgets/header_control.dart';
+import 'package:PiliPlus/pages/video/widgets/player_info_sheet.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/bottom_control_type.dart';
 import 'package:PiliPlus/plugin/pl_player/models/data_status.dart';
@@ -850,6 +851,22 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         ),
       ),
 
+      /// 播放信息
+      BottomControlType.playerInfo => LayoutId(
+        id: BottomControlType.playerInfo,
+        child: ComBtn(
+          width: widgetWidth,
+          height: 30,
+          tooltip: '播放信息',
+          icon: const Icon(Icons.info_outline, size: 20, color: Colors.white),
+          onTap: () => showPlayerInfoSheet(
+            context,
+            controller: plPlayerController,
+            videoDetailCtr: widget.videoDetailController,
+          ),
+        ),
+      ),
+
       /// 全屏
       BottomControlType.fullscreen => LayoutId(
         id: BottomControlType.fullscreen,
@@ -889,6 +906,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       .subtitle,
       .speed,
       if (isNotFileSource) .qa,
+      .playerInfo,
       if (!plPlayerController.isDesktopPip) .fullscreen,
     ];
 
